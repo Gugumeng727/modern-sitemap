@@ -1,0 +1,52 @@
+apiVersion: v1alpha1
+kind: Setting
+metadata:
+  name: modern-sitemap-settings
+spec:
+  forms:
+    - group: sitemap
+      label: Sitemap 收录设置
+      formSchema:
+        - $formkit: switch
+          name: includeHomepage
+          label: 收录首页
+          help: 开启后，站点首页将作为第一条链接加入 sitemap.xml，优先级为 1.0。
+          value: true
+        - $formkit: switch
+          name: includePosts
+          label: 收录文章
+          help: 开启后，将已发布且公开的文章加入 sitemap.xml。
+          value: true
+        - $formkit: switch
+          name: includePages
+          label: 收录页面
+          help: 开启后，将已发布且公开的独立页面加入 sitemap.xml。
+          value: true
+        - $formkit: switch
+          name: includeCategories
+          label: 收录分类
+          help: 开启后，将未删除且具有固定链接的分类加入 sitemap.xml。
+          value: true
+        - $formkit: switch
+          name: includeTags
+          label: 收录标签
+          help: 开启后，将未删除且具有固定链接的标签加入 sitemap.xml。
+          value: true
+        - $formkit: radio
+          name: robotsEnabled
+          label: 启用自定义规则
+          help: 开启后，使用下方自定义的 robots.txt 规则；关闭后使用系统默认规则。
+          options:
+            - label: 启用
+              value: true
+            - label: 关闭
+              value: false
+          value: true
+        - $formkit: textarea
+          name: robotsRules
+          label: 规则
+          help: 编写 robots.txt 规则
+          value: |
+            User-agent: *
+            Allow: /
+            Disallow: /console

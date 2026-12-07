@@ -1,0 +1,27 @@
+# Refer https://docs.halo.run/developer-guide/plugin/basics/manifest
+
+apiVersion: plugin.halo.run/v1alpha1
+kind: Plugin
+metadata:
+  # The name defines how the plugin is invoked, A unique name
+  name: modern-sitemap
+  # 在应用市场创建应用后，将 app-id 填入下方注解，可让手动安装的 JAR 保留应用市场身份。
+  # annotations:
+  #   "store.halo.run/app-id": "app-xxxxxxxx"
+spec:
+  enabled: true
+  requires: ">=2.27.0"
+  author:
+    name: Modern Sitemap
+  logo: logo.png
+  # 请替换为插件的开源仓库或官方主页地址
+  homepage: https://github.com/your-name/modern-sitemap
+  # 请替换为问题反馈地址（通常是 GitHub Issues）
+  issues: https://github.com/your-name/modern-sitemap/issues
+  displayName: "Modern Sitemap"
+  description: "生成标准 sitemap.xml 与 robots.txt，支持独立控制首页、文章、页面、分类、标签的收录，并可自定义 robots.txt 规则。"
+  settingName: modern-sitemap-settings
+  configMapName: modern-sitemap-config
+  license:
+    - name: "GPL-3.0"
+      url: "https://www.gnu.org/licenses/gpl-3.0.html"
