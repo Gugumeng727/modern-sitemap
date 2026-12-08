@@ -13,7 +13,7 @@ spec:
   requires: ">=2.27.0"
   author:
     name: Modern Sitemap
-  logo: logo.png
+  logo: logo-v2.png
   homepage: https://github.com/Gugumeng727/modern-sitemap
   issues: https://github.com/Gugumeng727/modern-sitemap/issues
   displayName: "Modern Sitemap"
