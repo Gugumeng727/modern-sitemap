@@ -1,0 +1,15 @@
+apiVersion: v1alpha1
+kind: Role
+metadata:
+  name: modern-sitemap-role-view
+  labels:
+    halo.run/role-template: "true"
+  annotations:
+    rbac.authorization.halo.run/module: "站点地图"
+    rbac.authorization.halo.run/display-name: "站点地图查看"
+    rbac.authorization.halo.run/ui-permissions: |
+      ["plugin:modern-sitemap:view"]
+rules:
+  - apiGroups: ["modern-sitemap.halo.run"]
+    resources: ["stats"]
+    verbs: ["get"]

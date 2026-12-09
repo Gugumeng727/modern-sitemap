@@ -10,42 +10,78 @@ spec:
         - $formkit: switch
           name: includeHomepage
           label: 收录首页
-          help: 开启后，站点首页将作为第一条链接加入 sitemap.xml，优先级为 1.0。
+          help: '开启后首页固定排在第一条'
           value: true
+        - $formkit: number
+          name: homepagePriorityValue
+          label: 首页优先级
+          help: '默认 1.0，范围 0.0 到 1.0'
+          min: 0
+          max: 1
+          step: 0.1
+          value: 1.0
         - $formkit: switch
           name: includePosts
           label: 收录文章
-          help: 开启后，将已发布且公开的文章加入 sitemap.xml。
+          help: '已发布且公开的文章'
           value: true
+        - $formkit: number
+          name: postPriorityValue
+          label: 文章优先级
+          help: '默认 0.8，范围 0.0 到 1.0'
+          min: 0
+          max: 1
+          step: 0.1
+          value: 0.8
         - $formkit: switch
           name: includePages
-          label: 收录页面
-          help: 开启后，将已发布且公开的独立页面加入 sitemap.xml。
+          label: 收录独立页面
+          help: '已发布且公开的页面'
           value: true
+        - $formkit: number
+          name: pagePriorityValue
+          label: 页面优先级
+          help: '默认 0.8，范围 0.0 到 1.0'
+          min: 0
+          max: 1
+          step: 0.1
+          value: 0.8
         - $formkit: switch
           name: includeCategories
           label: 收录分类
-          help: 开启后，将未删除且具有固定链接的分类加入 sitemap.xml。
+          help: '未删除且有固定链接'
           value: true
+        - $formkit: number
+          name: categoryPriorityValue
+          label: 分类优先级
+          help: '默认 0.5，范围 0.0 到 1.0'
+          min: 0
+          max: 1
+          step: 0.1
+          value: 0.5
         - $formkit: switch
           name: includeTags
           label: 收录标签
-          help: 开启后，将未删除且具有固定链接的标签加入 sitemap.xml。
+          help: '未删除且有固定链接'
           value: true
-        - $formkit: radio
+        - $formkit: number
+          name: tagPriorityValue
+          label: 标签优先级
+          help: '默认 0.5，范围 0.0 到 1.0'
+          min: 0
+          max: 1
+          step: 0.1
+          value: 0.5
+        - $formkit: switch
           name: robotsEnabled
           label: 启用自定义规则
-          help: 开启后，使用下方自定义的 robots.txt 规则；关闭后使用系统默认规则。
-          options:
-            - label: 启用
-              value: true
-            - label: 关闭
-              value: false
+          help: '关闭则使用内置默认规则'
           value: true
         - $formkit: textarea
           name: robotsRules
-          label: 规则
-          help: 编写 robots.txt 规则
+          label: 规则内容
+          help: '保存后会自动追加 Sitemap 声明'
+          rows: 5
           value: |
             User-agent: *
             Allow: /
