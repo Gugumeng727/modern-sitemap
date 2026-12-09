@@ -56,8 +56,8 @@ Halo 核心也内置了基础的 sitemap 能力。**Modern Sitemap** 定位为�
 
 ## 上游贡献记录
 
-- 功能建议 Issue：（提交后在此补充链接，例如 `https://github.com/<官方仓库>/issues/<编号>`）
-- 相关 PR：（如有，提交后在此补充链接）
+- 功能建议 Issue：https://github.com/halo-dev/plugin-sitemap/issues/51
+- 相关 PR：暂无
 
 ## 维护计划
 
